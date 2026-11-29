@@ -1,6 +1,6 @@
 /* Terminal aesthetic inspired by sacred.computer (SRCL) */
 
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&family=Geist:wght@400;600;700&display=swap');
 
 /* Header only. Departure Mono (SIL OFL) is a pixel font: crispest at multiples of 11px (5.5px on 2x). */
 @font-face {
@@ -13,6 +13,7 @@
 
 :root {
 	--font-mono: 'Geist Mono', Consolas, monaco, monospace;
+	--font-prose: 'Geist', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; /* post title and body */
 	--font-display: 'Departure Mono', var(--font-mono); /* header only */
 	--bg: #161616;
 	--fg: #ffffff;

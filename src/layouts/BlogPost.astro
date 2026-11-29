@@ -4,6 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import PostArt from '../components/PostArt.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
@@ -36,6 +37,7 @@ const jsonLd = {
 		<Header />
 		<main>
 			<article>
+				<PostArt seed={title} />
 				<header class="post-header">
 					<div class="meta">
 						<FormattedDate date={pubDate} />
@@ -127,8 +129,36 @@ const jsonLd = {
 		opacity: 0.5;
 		margin-bottom: 0.75rem;
 	}
+	/* Posts are for reading: the title and the body use a proportional face with real heading sizes.
+	   The frame around them (meta, tags, code, tables, navigation) stays monospace. */
 	h1 {
+		font-family: var(--font-prose);
+		font-size: 2rem;
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+		text-transform: none;
+		margin-bottom: 0.75rem;
+	}
+	.prose {
+		font-family: var(--font-prose);
+		font-size: 1.125rem;
+		line-height: 1.7;
+	}
+	.prose :global(li) {
 		margin-bottom: 0.5rem;
+	}
+	.prose :global(blockquote) {
+		margin-bottom: 1.5rem;
+		opacity: 0.85;
+	}
+	.prose :global(h2),
+	.prose :global(h3) {
+		font-family: var(--font-prose);
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: -0.015em;
+		text-transform: none;
 	}
 	.description {
 		opacity: 0.5;
@@ -151,12 +181,24 @@ const jsonLd = {
 		opacity: 1;
 	}
 	.prose :global(h2) {
-		margin-top: 2.5rem;
-		padding-top: 1rem;
-		box-shadow: var(--border) 0 2px 0 0 inset;
+		font-size: 1.6rem;
+		margin-top: 3rem;
 	}
 	.prose :global(h3) {
+		font-size: 1.25rem;
 		margin-top: 2rem;
+	}
+	.prose :global(table) {
+		font-family: var(--font-mono);
+		font-size: 0.9375rem;
+		line-height: 1.4;
+	}
+	.prose :global(pre) {
+		margin-bottom: 1.5rem;
+	}
+	/* a table written without a header row should not draw an empty one */
+	.prose :global(th:empty) {
+		display: none;
 	}
 	.prose :global(pre.mermaid) {
 		background: none;

@@ -76,38 +76,6 @@ const jsonLd = {
 			<nav class="post-nav">
 				<a href="/thoughts">&larr; Back to thoughts</a>
 			</nav>
-			<section class="comments">
-				<h2>Comments</h2>
-				<div id="giscus-container"></div>
-				<script>
-					function loadGiscus() {
-						const container = document.getElementById('giscus-container');
-						if (!container || container.querySelector('script')) return;
-						const isLight = document.documentElement.classList.contains('theme-light');
-						const theme = isLight
-							? `${window.location.origin}/giscus-terminal-light.css`
-							: `${window.location.origin}/giscus-terminal.css`;
-						const script = document.createElement('script');
-						script.src = 'https://giscus.app/client.js';
-						script.setAttribute('data-repo', 'nicksenap/nicksenap.github.io');
-						script.setAttribute('data-repo-id', 'MDEwOlJlcG9zaXRvcnk1MTc1ODY4NA==');
-						script.setAttribute('data-category', 'Announcements');
-						script.setAttribute('data-category-id', 'DIC_kwDOAxXGXM4C4Clv');
-						script.setAttribute('data-mapping', 'pathname');
-						script.setAttribute('data-strict', '0');
-						script.setAttribute('data-reactions-enabled', '1');
-						script.setAttribute('data-emit-metadata', '0');
-						script.setAttribute('data-input-position', 'top');
-						script.setAttribute('data-theme', theme);
-						script.setAttribute('data-lang', 'en');
-						script.crossOrigin = 'anonymous';
-						script.async = true;
-						container.appendChild(script);
-					}
-					loadGiscus();
-					document.addEventListener('astro:after-swap', loadGiscus);
-				</script>
-			</section>
 		</main>
 		<Footer />
 		<script is:inline type="module">
@@ -342,14 +310,5 @@ const jsonLd = {
 	}
 	.post-nav a:hover {
 		opacity: 1;
-	}
-	.comments {
-		margin-top: 3rem;
-		padding-top: 1rem;
-		box-shadow: var(--border) 0 2px 0 0 inset;
-	}
-	.comments h2 {
-		opacity: 0.5;
-		margin-bottom: 1.5rem;
 	}
 </style>

@@ -16,6 +16,8 @@ export default defineConfig({
 	integrations: [mdx(), sitemap()],
 	// Four posts were merged into /thoughts/fragments; keep their old addresses working.
 	redirects: {
+		// the harness page was removed; send its old address to the home page
+		'/harness': '/',
 		'/thoughts/a-wall-of-ai-slop': '/thoughts/fragments',
 		'/thoughts/three-years-of-muxxing': '/thoughts/fragments',
 		'/thoughts/one-model-name': '/thoughts/fragments',

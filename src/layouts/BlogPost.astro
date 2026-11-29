@@ -9,6 +9,9 @@ type Props = CollectionEntry<'blog'>['data'];
 
 const { title, description, pubDate, updatedDate, tags, heroImage } = Astro.props;
 
+// the address of this post's link preview image, drawn by src/pages/og/[slug].png.ts
+const preview = `/og/${Astro.url.pathname.replace(/^\/thoughts\//, '').replace(/\/$/, '')}.png`;
+
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'BlogPosting',
@@ -28,7 +31,7 @@ const jsonLd = {
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} />
+		<BaseHead title={title} description={description} image={heroImage} preview={preview} type="article" />
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	</head>
 

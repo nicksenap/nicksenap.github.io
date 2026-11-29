@@ -28,20 +28,10 @@
 		let mode: Mode = (localStorage.getItem('theme') as Mode) || 'auto';
 		if (!modes.includes(mode)) mode = 'auto';
 
-		function setGiscusTheme(theme: string) {
-			const iframe = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
-			iframe?.contentWindow?.postMessage(
-				{ giscus: { setConfig: { theme } } },
-				'https://giscus.app',
-			);
-		}
-
 		function apply() {
 			const isLight = mode === 'light' || (mode === 'auto' && system.matches);
 			root.classList.toggle('theme-light', isLight);
 			if (label) label.textContent = mode[0].toUpperCase() + mode.slice(1);
-			const base = window.location.origin;
-			setGiscusTheme(isLight ? `${base}/giscus-terminal-light.css` : `${base}/giscus-terminal.css`);
 		}
 
 		function toggleTheme() {

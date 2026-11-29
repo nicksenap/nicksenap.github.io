@@ -2,7 +2,7 @@
 /**
  * A nonsense diagram for the top of a post: boxes, arrows, little trees and grids that explain
  * nothing. Drawn at build time from the seed (the post title), so each post gets its own and it
- * never changes between builds. Always ink on paper, in both themes.
+ * never changes between builds. Drawn in the page's own colours, with straight lines, like the rest of the site.
  */
 interface Props {
 	seed: string;
@@ -23,15 +23,19 @@ const rand = () => {
 };
 const between = (a: number, b: number) => a + rand() * (b - a);
 const int = (a: number, b: number) => Math.floor(between(a, b + 1));
-const wobble = (n: number) => between(-n, n);
+const wobble = (_n: number) => 0; // straight lines: the site is drawn with a ruler
 const f = (n: number) => n.toFixed(1);
 
 type Node = { x: number; y: number; s: number };
 const paths: string[] = [];
 const dots: { x: number; y: number; r: number }[] = [];
+const snap = (n: number) => Math.round(n) + 0.5; // sit on the pixel grid so 1px lines stay crisp
 
-// A square drawn by an unsteady hand, with a dot in the middle. x and y are its centre.
+// A square with a dot in the middle. x and y are its centre.
 function box(n: Node) {
+	n.x = snap(n.x);
+	n.y = snap(n.y);
+	n.s = Math.round(n.s / 2) * 2;
 	const h = n.s / 2;
 	const j = Math.max(0.6, n.s * 0.05);
 	const c = [
@@ -55,7 +59,7 @@ function link(a: Node, b: Node, arrow: boolean, bend = 0) {
 	const y1 = a.y + uy * (a.s * 0.5 + 4);
 	const x2 = b.x - ux * (b.s * 0.5 + 5);
 	const y2 = b.y - uy * (b.s * 0.5 + 5);
-	const k = bend || wobble(len * 0.08);
+	const k = bend;
 	const cx = (x1 + x2) / 2 - uy * k;
 	const cy = (y1 + y2) / 2 + ux * k;
 	paths.push(`M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}`);
@@ -209,16 +213,17 @@ for (let i = 0; i < 14; i++) place(single, 25);
 		width: 100%;
 		height: auto;
 		margin-bottom: 2rem;
-		background: #ebe7e4;
-		color: #13110f;
-		box-shadow: var(--border) 0 0 0 1px;
+		color: var(--dim);
+		box-shadow: var(--border) 0 -1px 0 0 inset;
 	}
 	.post-art path,
 	.post-art circle {
 		fill: none;
 		stroke: currentColor;
-		stroke-width: 1.3;
-		stroke-linecap: round;
-		stroke-linejoin: round;
+		stroke-width: 1;
+	}
+	.post-art circle {
+		fill: currentColor;
+		stroke: none;
 	}
 </style>

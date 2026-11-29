@@ -1,7 +1,8 @@
 ---
 title: "Fragments"
 description: "Four things from this summer and autumn that each used to be a post of their own: an eval product that would not score, three years of swapping terminals, a model router, and a Chinese eink reader."
-pubDate: 2026-11-28
+pubDate: 2026-09-28
+updatedDate: 2026-11-29
 tags: ["ai", "tools", "terminal", "hardware"]
 ---
 

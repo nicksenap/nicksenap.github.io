@@ -25,7 +25,7 @@ const works = await getCollection('works');
 							work.data.title
 						)}
 					</h2>
-					{work.data.description && <p class="description">{work.data.description}</p>}
+					{work.data.description && <p class="description reading">{work.data.description}</p>}
 				</article>
 			))}
 		</main>
@@ -49,7 +49,7 @@ const works = await getCollection('works');
 		text-decoration-color: var(--fg);
 	}
 	.description {
-		opacity: 0.5;
+		opacity: 0.7;
 		margin: 0;
 	}
 </style>

@@ -18,6 +18,7 @@
 	--bg: #161616;
 	--fg: #ffffff;
 	--border: #3d3d3d;
+	--hairline: rgb(from var(--fg) r g b / 0.16); /* dividers: translucent, so the backdrop shows through */
 	--dim: #8a8a8a; /* secondary text: legible, still clearly second tier */
 	--accent: #ef6300;
 	--code-bg: rgba(82, 82, 82, 0.3);
@@ -176,8 +177,8 @@ blockquote {
 
 hr {
 	border: none;
-	height: 2px;
-	background: var(--border);
+	height: 1px;
+	background: var(--hairline);
 	margin: 2rem 0;
 }
 

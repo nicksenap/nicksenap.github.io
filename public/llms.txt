@@ -13,6 +13,7 @@ Nick is a software engineer at Funnel (funnel.io), on the mission to build surpr
 
 ## Blog Posts
 
+- [Agent Gordon](https://nicksenap.github.io/thoughts/agent-gordon/): A coding agent in Slack that works in public and does not need a laptop. The first version failed; this is the second, with the cold start, the UX in Slack and three primitives.
 - [Start the work where the context is](https://nicksenap.github.io/thoughts/start-the-work-where-the-context-is/): Until this month, giving a task to a coding agent started in my terminal. Now it starts with a Pokémon reaction in Slack, because Slack is where the context already is.
 - [Code mode](https://nicksenap.github.io/thoughts/code-mode/): We let our agent write JavaScript that calls its own tools. A question across 700 accounts went from impossible to two minutes.
 - [Fragments](https://nicksenap.github.io/thoughts/fragments/): Four short pieces: an eval product that would not score, three years of swapping terminals, a model router, and a Chinese eink reader.

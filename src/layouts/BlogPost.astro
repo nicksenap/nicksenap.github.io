@@ -38,7 +38,7 @@ const jsonLd = {
 	<body>
 		<Header />
 		<main>
-			<article>
+			<article class={Astro.props.format}>
 				<header class="post-header">
 					<dl class="fields">
 						<div>
@@ -296,6 +296,28 @@ const jsonLd = {
 			var(--fg) 0 -2px 0 0 inset,
 			var(--fg) 0 2px 0 0 inset;
 		margin: 2em 0;
+	}
+	.scrapbook .lead,
+	.scrapbook .prose :global(blockquote) {
+		font-style: normal;
+	}
+	.scrapbook .prose :global(h3) {
+		font: 400 0.875rem/1.6 var(--font-mono);
+		color: var(--dim);
+		margin: 2rem 0 0.5rem;
+	}
+	.scrapbook .prose :global(blockquote) {
+		margin: 0.5rem 0 1.5rem;
+		border-left-width: 2px;
+	}
+	.scrapbook .prose :global(blockquote p) {
+		margin: 0.35em 0;
+	}
+	.scrapbook .prose :global(img) {
+		display: block;
+		width: min(100%, 420px);
+		margin: 0;
+		box-shadow: none;
 	}
 	.post-nav {
 		margin-top: 3rem;

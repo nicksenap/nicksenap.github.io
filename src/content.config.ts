@@ -13,6 +13,7 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: image().optional(),
+			format: z.literal('scrapbook').optional(),
 			tags: z.array(z.string()).optional(),
 		}),
 });

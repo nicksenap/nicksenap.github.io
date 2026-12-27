@@ -100,6 +100,11 @@ h1, h2, h3, h4, h5, h6 {
 	margin: 0 0 1rem 0;
 	line-height: var(--line-height);
 	text-transform: uppercase;
+	/* Small uppercase mono labels read better slightly opened up (+0.09em is
+	   the reference value for small caps labels; 0.06em suits 16px here). */
+	letter-spacing: 0.06em;
+	/* When a heading does wrap, split it into lines of similar length. */
+	text-wrap: balance;
 }
 
 h1 { font-size: 1rem; }

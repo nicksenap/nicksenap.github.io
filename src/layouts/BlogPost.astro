@@ -130,6 +130,8 @@ const jsonLd = {
 	h1 {
 		font: inherit;
 		text-transform: none;
+		letter-spacing: normal;
+		text-wrap: balance;
 		margin: 0;
 	}
 	.updated {
@@ -160,12 +162,29 @@ const jsonLd = {
 		color: var(--dim);
 		font-style: italic;
 		margin: 0 0 0.5rem;
+		text-wrap: pretty;
 	}
 	.prose {
 		color: rgb(from var(--fg) r g b / 0.8);
 	}
+	/* OPTIONAL, off by default — narrower reading measure.
+	   The 768px content column gives ~70+ characters per line at the current
+	   prose size; the usual comfortable range for English is 45–65ch.
+	   Uncomment to cap only the reading text at 65ch. Code blocks, tables
+	   and images are unaffected (they are not p/lead elements), but the
+	   column will sit left-aligned inside the wider page column.
+	.lead,
+	.prose :global(p),
+	.prose :global(ul),
+	.prose :global(ol),
+	.prose :global(blockquote) {
+		max-width: 65ch;
+	}
+	*/
 	.prose :global(p) {
 		margin: 1.25em 0;
+		/* Avoid a single short word alone on the last line (a runt). */
+		text-wrap: pretty;
 	}
 	.prose :global(a) {
 		color: var(--fg);
@@ -186,13 +205,22 @@ const jsonLd = {
 		font-size: 1.625rem;
 		font-weight: 700;
 		line-height: 1.33;
-		margin: 2em 0 1em;
+		/* Larger type: tighten tracking slightly, and sit closer to the text
+		   it introduces than to what came before (proximity: 2em above,
+		   0.5em below). Overrides the global mono-heading tracking. */
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+		margin: 2em 0 0.5em;
 	}
 	.prose :global(h3) {
 		font-size: 1.375rem;
 		font-weight: 600;
-		line-height: 1.6;
-		margin: 1.6em 0 0.6em;
+		/* Was 1.6, the same as body text; a heading this size reads better
+		   tighter, like h2 above. */
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+		margin: 1.6em 0 0.5em;
 	}
 	.prose :global(ul),
 	.prose :global(ol) {
